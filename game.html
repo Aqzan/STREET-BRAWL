@@ -3,7 +3,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0b1220;color:#f4f7fb;font:15px system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;padding:18px}main{width:min(1000px,100%)}header{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}h1{margin:0;font-size:clamp(25px,5vw,42px)}h1 span{color:#ffd43b}.sub{color:#9db4d0;margin:4px 0 14px}.hud{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:12px 0}.name{font-weight:900;margin-bottom:5px}.right{text-align:right}.bar{height:16px;background:#29384e;border:1px solid #526783;border-radius:99px;overflow:hidden}.fill{height:100%;width:100%;background:linear-gradient(90deg,#22c55e,#a3e635);transition:width .12s}.right .fill{margin-left:auto;background:linear-gradient(90deg,#f97316,#ef4444)}.meter{height:6px;background:#29384e;border-radius:9px;margin-top:5px;overflow:hidden}.meter>div{height:100%;width:0;background:#39c5ff}.right .meter>div{margin-left:auto}.timer{font-size:24px;font-weight:900;color:#ffd43b}canvas{width:100%;aspect-ratio:16/9;background:#182941;border:2px solid #526783;border-radius:14px;display:block}.controls{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;color:#c3d2e5;font-size:13px}.keys{background:#1a2940;border:1px solid #3c5474;padding:10px 12px;border-radius:10px;line-height:1.8}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}button,select{background:#ffd43b;color:#172033;border:0;border-radius:8px;padding:10px 14px;font-weight:900;cursor:pointer}select{background:#243750;color:white;border:1px solid #526783}.message{min-height:24px;color:#ffd43b;font-weight:800;margin-top:10px}.touch{display:none;gap:8px;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap}.touch-group{display:flex;gap:7px;flex-wrap:wrap}.touch button{min-width:48px;min-height:48px;padding:10px;background:#263d59;color:#fff;border:1px solid #6682a5;touch-action:none;user-select:none}.touch button.attack{background:#ffd43b;color:#172033}.touch button.active{transform:scale(.94);background:#38bdf8;color:#082033}@media(max-width:700px){.touch{display:flex}}@media(max-width:600px){.keys{width:100%}.hud{gap:6px}.timer{font-size:19px}}
 </style></head><body><main>
-<header><div><h1>STREET <span>BRAWL</span></h1><div class="sub">Combat Test v0.2 · Improved combat logic</div></div><div class="actions"><select id="mode"><option value="cpu">Player vs CPU</option><option value="local">Player 1 vs Player 2</option></select><button id="restart">Restart Fight</button></div></header>
+<header><div><h1>STREET <span>BRAWL</span></h1><div class="sub">Combat Test v0.3 · Bolt Sprite Animation</div></div><div class="actions"><select id="mode"><option value="cpu">Player vs CPU</option><option value="local">Player 1 vs Player 2</option></select><button id="restart">Restart Fight</button></div></header>
 <div class="hud"><div><div class="name">BOLT · PLAYER 1</div><div class="bar"><div id="hp1" class="fill"></div></div><div class="meter"><div id="sp1"></div></div></div><div id="timer" class="timer">99</div><div class="right"><div class="name" id="enemyName">TRAINING BOT · CPU</div><div class="bar"><div id="hp2" class="fill"></div></div><div class="meter"><div id="sp2"></div></div></div></div>
 <canvas id="arena" width="960" height="540" aria-label="Street Brawl fighting arena"></canvas>
 <div class="controls"><div class="keys"><b>PLAYER 1</b><br>A / D: Gerak · W: Lompat · S: Crouch<br>J: Punch · K: Kick · L: Block · U: Special (50 meter)</div><div class="keys" id="p2keys"><b>PLAYER 2</b><br>← / →: Gerak · ↑: Lompat · ↓: Crouch<br>1: Punch · 2: Kick · 3: Block · 4: Special</div></div>
@@ -11,6 +11,7 @@
 </main><script>
 (()=>{
 const canvas=document.getElementById('arena'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
+const boltAtlas=new Image();boltAtlas.src='assets/characters/bolt/bolt_atlas.png';
 const keys={},floor=440;let p1,p2,time=99,ended=false,lastSecond=0,shake=0;
 function fighter(x,color,name,face){return{x,y:floor,w:54,h:112,vx:0,vy:0,hp:100,color,name,face,ground:true,block:false,crouch:false,attack:0,attackType:'',attackAge:0,hitDone:false,cool:0,stun:0,meter:0,flash:0,combo:0,comboTimer:0}}
 function reset(){p1=fighter(260,'#258be8','BOLT',1);p2=fighter(700,'#d94b48','RIVAL',-1);time=99;ended=false;lastSecond=0;shake=0;$('message').textContent='Fight! Serang untuk mengisi meter.';hud()}
@@ -26,30 +27,44 @@ function cpu(){if(ended)return;let d=p1.x-p2.x;p2.face=d>0?1:-1;p2.vx=Math.abs(d
 function resolveBodies(){let d=(p1.x+p1.w/2)-(p2.x+p2.w/2);if(Math.abs(d)<48&&Math.abs(p1.y-p2.y)<75){let push=(48-Math.abs(d))/2;if(d>=0){p1.x+=push;p2.x-=push}else{p1.x-=push;p2.x+=push}}}
 function drawFighter(p){
 const cx=p.x+p.w/2, base=p.y;
-ctx.save();ctx.translate(cx,base);ctx.scale(p.face,1);
-ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.ellipse(0,5,42,10,0,0,Math.PI*2);ctx.fill();
-const shift=p.crouch?18:0;ctx.translate(0,shift);
-const body=p.flash?'#ffffff':p.color;
-ctx.lineCap='round';ctx.lineJoin='round';
-// legs
+if(boltAtlas.complete&&boltAtlas.naturalWidth>0){
+  let row=0, rate=125;
+  if(ended) row=p.hp<=0?10:9;
+  else if(p.stun>0){row=7;rate=95}
+  else if(p.attack>0){row=p.attackType==='special'?8:6;rate=p.attackType==='special'?85:105}
+  else if(p.block) row=5;
+  else if(!p.ground){row=3;rate=110}
+  else if(p.crouch) row=4;
+  else if(Math.abs(p.vx)>2.8){row=2;rate=85}
+  else if(Math.abs(p.vx)>.2){row=1;rate=115}
+  else row=0;
+  const frame=Math.floor(performance.now()/rate)%6;
+  const sw=128,sh=128,sx=frame*sw,sy=row*sh;
+  ctx.save();
+  ctx.globalAlpha=p.flash>0?.65:1;
+  ctx.translate(cx,base-64);
+  ctx.scale(p.face,1);
+  ctx.imageSmoothingEnabled=false;
+  ctx.drawImage(boltAtlas,sx,sy,sw,sh,-64,-64,128,128);
+  ctx.restore();
+  ctx.fillStyle='#ffffff';ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillText(p.name,cx,base-137);ctx.textAlign='left';
+  if(p.combo>1){ctx.fillStyle='#ffe36a';ctx.font='bold 16px system-ui';ctx.fillText(p.combo+' HIT',p.x-3,p.y-150)}
+  return;
+}
+const cx0=cx,shift=p.crouch?18:0;
+ctx.save();ctx.translate(cx0,base);ctx.scale(p.face,1);
+ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.ellipse(0,5,42,10,0,0,Math.PI*2);ctx.fill();ctx.translate(0,shift);
+const body=p.flash?'#ffffff':p.color;ctx.lineCap='round';ctx.lineJoin='round';
 ctx.strokeStyle='#172033';ctx.lineWidth=18;ctx.beginPath();ctx.moveTo(-10,-20);ctx.lineTo(-17,-2);ctx.moveTo(10,-20);ctx.lineTo(18,-2);ctx.stroke();
 ctx.strokeStyle='#f5f7fb';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(-17,-2);ctx.lineTo(-27,0);ctx.moveTo(18,-2);ctx.lineTo(29,0);ctx.stroke();
-// torso
 ctx.fillStyle=body;ctx.strokeStyle='#071321';ctx.lineWidth=5;ctx.beginPath();ctx.roundRect(-23,-78,46,61,9);ctx.fill();ctx.stroke();
-// chest stripe and belt
 ctx.fillStyle='#f8fafc';ctx.fillRect(-6,-75,12,42);ctx.fillStyle='#172033';ctx.fillRect(-23,-28,46,9);
-// arms
 ctx.strokeStyle='#ffd0a2';ctx.lineWidth=13;ctx.beginPath();ctx.moveTo(-21,-67);ctx.lineTo(-34,-43);ctx.moveTo(21,-67);ctx.lineTo(p.attack>0?58:34,-43);ctx.stroke();
 ctx.fillStyle='#ffd43b';ctx.strokeStyle='#172033';ctx.lineWidth=3;ctx.beginPath();ctx.arc(-34,-42,9,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(p.attack>0?58:34,-43,10,0,Math.PI*2);ctx.fill();ctx.stroke();
-// neck and head
 ctx.fillStyle='#d98a5e';ctx.fillRect(-7,-91,14,16);ctx.fillStyle='#ffd0a2';ctx.beginPath();ctx.arc(0,-103,20,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#172033';ctx.lineWidth=4;ctx.stroke();
-// hair, headband and face
 ctx.fillStyle='#171923';ctx.beginPath();ctx.arc(0,-110,20,Math.PI,Math.PI*2);ctx.lineTo(18,-104);ctx.lineTo(10,-115);ctx.lineTo(-5,-120);ctx.lineTo(-18,-110);ctx.closePath();ctx.fill();
 ctx.fillStyle='#ffd43b';ctx.fillRect(-19,-108,38,6);ctx.fillStyle='#172033';ctx.beginPath();ctx.arc(7,-101,2.5,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(-7,-101,2.5,0,Math.PI*2);ctx.fill();
-if(p.block){ctx.strokeStyle='#ffe36a';ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,-58,42,-1.35,1.35);ctx.stroke()}
-if(p.attack>0){ctx.strokeStyle=p.attackType==='special'?'#ffe34f':'#ffffff';ctx.lineWidth=p.attackType==='special'?10:6;ctx.beginPath();ctx.moveTo(35,-48);ctx.lineTo(p.attackType==='special'?132:83,-48);ctx.stroke();if(p.attackType==='special'){ctx.fillStyle='#ffe34f';ctx.font='bold 14px system-ui';ctx.fillText('THUNDER',48,-73)}}
-ctx.restore();
-ctx.fillStyle='#ffffff';ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillText(p.name,cx,base-137);ctx.textAlign='left';
+ctx.restore();ctx.fillStyle='#ffffff';ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillText(p.name,cx,base-137);ctx.textAlign='left';
 if(p.combo>1){ctx.fillStyle='#ffe36a';ctx.font='bold 16px system-ui';ctx.fillText(p.combo+' HIT',p.x-3,p.y-150)}
 }
 function draw(){ctx.save();if(shake>0){ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.82;if(shake<.5)shake=0}ctx.clearRect(0,0,960,540);let g=ctx.createLinearGradient(0,0,0,540);g.addColorStop(0,'#213c5b');g.addColorStop(1,'#101a2a');ctx.fillStyle=g;ctx.fillRect(0,0,960,540);ctx.fillStyle='#29435f';for(let i=0;i<8;i++)ctx.fillRect(i*140+15,230,70,210);ctx.fillStyle='#344c65';ctx.fillRect(0,floor+4,960,100);ctx.strokeStyle='#91a9c3';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,floor+4);ctx.lineTo(960,floor+4);ctx.stroke();drawFighter(p1);drawFighter(p2);ctx.fillStyle='#d5e5f7';ctx.font='bold 16px system-ui';ctx.fillText('STREET BRAWL · TRAINING ARENA',22,32);ctx.fillStyle='#ffffff';ctx.font='bold 13px system-ui';ctx.fillText('BOLT  VS  RIVAL',420,62);if(ended){ctx.fillStyle='#07101dcc';ctx.fillRect(0,0,960,540);ctx.fillStyle='#ffd43b';ctx.textAlign='center';ctx.font='bold 54px system-ui';ctx.fillText(p1.hp===p2.hp?'DRAW':p1.hp>p2.hp?'BOLT WINS':'RIVAL WINS',480,265);ctx.font='20px system-ui';ctx.fillText('Tekan Restart Fight untuk cuba lagi',480,305);ctx.textAlign='left'}ctx.restore()}
