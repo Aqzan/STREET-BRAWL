@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-labelledby="title desc">
+<title id="title">Bolt walk animation prototype</title>
+<desc id="desc">A blue and yellow cartoon street fighter walking in place.</desc>
+<style>
+ .figure{transform-origin:120px 170px;animation:bob .72s ease-in-out infinite}
+ .legA{transform-origin:94px 204px;animation:stepA .72s ease-in-out infinite}
+ .legB{transform-origin:145px 204px;animation:stepB .72s ease-in-out infinite}
+ .armA{transform-origin:78px 137px;animation:swingA .72s ease-in-out infinite}
+ .armB{transform-origin:158px 137px;animation:swingB .72s ease-in-out infinite}
+ .tails{transform-origin:88px 62px;animation:tail .72s ease-in-out infinite}
+ @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+ @keyframes stepA{0%,100%{transform:rotate(22deg)}50%{transform:rotate(-22deg)}}
+ @keyframes stepB{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(22deg)}}
+ @keyframes swingA{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+ @keyframes swingB{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-16deg)}}
+ @keyframes tail{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-5deg)}}
+</style>
+<defs>
+ <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#258be8"/><stop offset="1" stop-color="#0750a5"/></linearGradient>
+ <linearGradient id="skin" x2="0" y2="1"><stop stop-color="#ffd0a2"/><stop offset="1" stop-color="#d98a5e"/></linearGradient>
+ <linearGradient id="yellow" x2="0" y2="1"><stop stop-color="#ffe66a"/><stop offset="1" stop-color="#eaa900"/></linearGradient>
+</defs>
+<g class="figure" stroke="#172033" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+ <g class="tails"><path d="M91 58 Q53 37 17 46 L47 65 L10 77 Q56 79 91 69Z" fill="#ffd52f"/><path d="M91 65 Q55 72 30 94 L63 87 L39 105 Q75 91 99 76Z" fill="#f4b900"/></g>
+ <g class="legA"><path d="M91 206 L83 252 L72 270 L99 277 L117 257 L125 211Z" fill="#202631"/><path d="M73 265 L103 267 L111 281 L69 282 L57 275Z" fill="#fff"/><path d="M59 275 L109 275 L109 286 L55 286Z" fill="#1476d1"/><path d="M59 282 L108 282 L108 289 L56 289Z" fill="#ffd52f"/></g>
+ <g class="legB"><path d="M125 208 L139 248 L153 266 L177 263 L163 242 L158 205Z" fill="#202631"/><path d="M148 257 L177 254 L191 270 L151 274 L139 267Z" fill="#fff"/><path d="M145 267 L191 265 L195 278 L146 280Z" fill="#1476d1"/><path d="M147 276 L194 275 L196 283 L147 286Z" fill="#ffd52f"/></g>
+ <path d="M85 111 Q119 99 151 112 L166 199 Q122 217 78 199Z" fill="url(#blue)"/><path d="M104 112 L119 137 L134 112 L143 122 L133 174 L107 174 L96 122Z" fill="#fff"/><path d="M82 128 L68 178 L82 194 L96 159Z M153 128 L169 176 L157 194 L143 157Z" fill="#1262b5"/><path d="M86 194 Q122 205 160 194 L158 207 Q120 220 83 207Z" fill="#172033"/>
+ <g class="armA"><path d="M77 126 Q58 139 55 167 L65 188 L82 180 L88 150Z" fill="url(#skin)"/><path d="M54 171 Q42 165 37 179 L42 199 Q57 207 70 194 L68 177Z" fill="url(#yellow)"/></g>
+ <g class="armB"><path d="M157 126 Q177 139 179 164 L168 187 L151 178 L148 151Z" fill="url(#skin)"/><path d="M166 171 Q180 163 190 177 L186 198 Q170 208 157 193 L158 178Z" fill="url(#yellow)"/></g>
+ <path d="M105 97 L105 119 Q121 133 139 116 L136 94Z" fill="url(#skin)"/><path d="M84 69 Q88 34 125 34 Q158 39 158 76 L147 107 Q127 127 102 105 Q84 91 84 69Z" fill="url(#skin)"/>
+ <path d="M82 74 Q65 48 89 29 L105 13 L108 31 L129 8 L132 30 L154 20 L151 43 Q173 52 158 78 L145 64 L130 72 L116 58 L99 77Z" fill="#171923"/>
+ <path d="M82 59 Q103 48 133 53 Q151 55 160 66 L153 77 Q127 65 101 73 L86 78Z" fill="#ffd52f"/>
+ <ellipse cx="117" cy="83" rx="3.5" ry="5" fill="#172033"/><ellipse cx="143" cy="83" rx="3.5" ry="5" fill="#172033"/><path d="M126 89 L122 99 L131 100 M119 108 Q132 115 145 105" fill="none" stroke="#8c4939" stroke-width="3"/>
+</g>
+</svg>
