@@ -1,0 +1,103 @@
+{
+  "frame_width": 128,
+  "frame_height": 128,
+  "columns": 6,
+  "animations": {
+    "idle": [
+      "idle/idle_00.png",
+      "idle/idle_01.png",
+      "idle/idle_02.png",
+      "idle/idle_03.png",
+      "idle/idle_04.png",
+      "idle/idle_05.png"
+    ],
+    "walk": [
+      "walk/walk_00.png",
+      "walk/walk_01.png",
+      "walk/walk_02.png",
+      "walk/walk_03.png",
+      "walk/walk_04.png",
+      "walk/walk_05.png"
+    ],
+    "run": [
+      "run/run_00.png",
+      "run/run_01.png",
+      "run/run_02.png",
+      "run/run_03.png",
+      "run/run_04.png",
+      "run/run_05.png"
+    ],
+    "jump": [
+      "jump/jump_00.png",
+      "jump/jump_01.png",
+      "jump/jump_02.png",
+      "jump/jump_03.png",
+      "jump/jump_04.png",
+      "jump/jump_05.png"
+    ],
+    "crouch": [
+      "crouch/crouch_00.png",
+      "crouch/crouch_01.png",
+      "crouch/crouch_02.png",
+      "crouch/crouch_03.png",
+      "crouch/crouch_04.png",
+      "crouch/crouch_05.png"
+    ],
+    "block": [
+      "block/block_00.png",
+      "block/block_01.png",
+      "block/block_02.png",
+      "block/block_03.png",
+      "block/block_04.png",
+      "block/block_05.png"
+    ],
+    "punch": [
+      "punch/punch_00.png",
+      "punch/punch_01.png",
+      "punch/punch_02.png",
+      "punch/punch_03.png",
+      "punch/punch_04.png",
+      "punch/punch_05.png"
+    ],
+    "hit": [
+      "hit/hit_00.png",
+      "hit/hit_01.png",
+      "hit/hit_02.png",
+      "hit/hit_03.png",
+      "hit/hit_04.png",
+      "hit/hit_05.png"
+    ],
+    "special": [
+      "special/special_00.png",
+      "special/special_01.png",
+      "special/special_02.png",
+      "special/special_03.png",
+      "special/special_04.png",
+      "special/special_05.png"
+    ],
+    "victory": [
+      "victory/victory_00.png",
+      "victory/victory_01.png",
+      "victory/victory_02.png",
+      "victory/victory_03.png",
+      "victory/victory_04.png",
+      "victory/victory_05.png"
+    ],
+    "defeat": [
+      "defeat/defeat_00.png",
+      "defeat/defeat_01.png",
+      "defeat/defeat_02.png",
+      "defeat/defeat_03.png",
+      "defeat/defeat_04.png",
+      "defeat/defeat_05.png"
+    ],
+    "recover": [
+      "recover/recover_00.png",
+      "recover/recover_01.png",
+      "recover/recover_02.png",
+      "recover/recover_03.png",
+      "recover/recover_04.png",
+      "recover/recover_05.png"
+    ]
+  }
+}
