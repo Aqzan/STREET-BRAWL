@@ -11,7 +11,7 @@
 </main><script>
 (()=>{
 const canvas=document.getElementById('arena'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
-const boltAtlas=new Image();boltAtlas.src='assets/characters/bolt/bolt_atlas.png';
+const boltAtlas=new Image();boltAtlas.src='assets/characters/bolt/bolt_clean_assets/bolt_atlas.png';
 const keys={},floor=440;let p1,p2,time=99,ended=false,lastSecond=0,shake=0;
 function fighter(x,color,name,face){return{x,y:floor,w:54,h:112,vx:0,vy:0,hp:100,color,name,face,ground:true,block:false,crouch:false,attack:0,attackType:'',attackAge:0,hitDone:false,cool:0,stun:0,meter:0,flash:0,combo:0,comboTimer:0}}
 function reset(){p1=fighter(260,'#258be8','BOLT',1);p2=fighter(700,'#d94b48','RIVAL',-1);time=99;ended=false;lastSecond=0;shake=0;$('message').textContent='Fight! Serang untuk mengisi meter.';hud()}
