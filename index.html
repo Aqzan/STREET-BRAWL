@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STREET BRAWL — Character Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#101827;--panel:#1b2940;--line:#3c5474;--yellow:#ffd43b;--blue:#2389e8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#294a70,var(--bg) 55%);color:#f8f5e9;font:16px system-ui,sans-serif}
+main{width:min(1080px,94vw);margin:36px auto}header{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}h1{font-size:clamp(28px,5vw,48px);margin:0;letter-spacing:-1px}h1 span{color:var(--yellow)}.eyebrow{color:#9db6d4;font-weight:800;letter-spacing:2px;font-size:12px}
+p{color:#c5d4e7;line-height:1.6}.tag{border:1px solid var(--line);padding:7px 11px;border-radius:99px;color:#d7e6f8;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.card{background:linear-gradient(145deg,#233651,#172337);border:1px solid var(--line);border-radius:18px;padding:18px;overflow:hidden}
+.card h2{margin:0;font-size:21px}.card .meta{color:#9fb6d2;font-size:12px;margin-top:3px}
+.stage{height:330px;margin-top:12px;border-radius:12px;background:radial-gradient(ellipse at 50% 85%,#3b526d,#172337 65%);display:flex;align-items:end;justify-content:center;overflow:hidden;position:relative}
+.stage:after{content:"";position:absolute;bottom:20px;width:60%;height:12px;border-radius:50%;background:#050a1288;filter:blur(8px)}
+.stage img{height:96%;width:100%;object-fit:contain;position:relative;z-index:1}
+.note{font-size:13px;color:#a9bfd9;margin-top:18px}.status{display:inline-block;color:#152033;background:var(--yellow);padding:5px 9px;border-radius:6px;font-size:11px;font-weight:900}
+footer{margin:24px 0;color:#849ab5;font-size:12px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.stage{height:300px}main{margin:22px auto}}
+</style>
+</head>
+<body><main>
+<header><div><div class="eyebrow">2D CARTOON FIGHTING GAME · DEVELOPMENT BUILD</div><h1>STREET <span>BRAWL</span></h1><p>Character Lab — Bolt, Fighter 01</p></div><span class="tag">Prototype v0.1 · Visual test</span></header>
+<section class="grid">
+<article class="card"><div class="status">IDLE LOOP</div><h2 style="margin-top:10px">Bolt — Ready Stance</h2><div class="meta">Animated vector prototype · breathing loop</div><div class="stage"><img src="assets/characters/bolt/bolt-idle.svg" alt="Bolt idle animation"></div></article>
+<article class="card"><div class="status">WALK LOOP</div><h2 style="margin-top:10px">Bolt — Walking</h2><div class="meta">Animated vector prototype · walk cycle</div><div class="stage"><img src="assets/characters/bolt/bolt-walk.svg" alt="Bolt walk animation"></div></article>
+</section>
+<p class="note">Nota pembangunan: ini ialah ujian visual animasi karakter, bukan gameplay fighting lengkap. Sistem pergerakan, collision, serangan, CPU dan multiplayer akan dibina dalam fasa gameplay.</p>
+<footer>STREET BRAWL · Character assets are original project prototypes.</footer>
+</main></body></html>
